@@ -190,6 +190,65 @@ SITES = {
 
 
 
+def _pretty_date(iso):
+    try:
+        y, m, d = [int(x) for x in iso.split("-")]
+        months = ["January","February","March","April","May","June","July","August","September","October","November","December"]
+        return f"{d} {months[m-1]} {y}"
+    except Exception:
+        return iso
+
+
+def _article_meta(path):
+    s = open(path, encoding="utf-8", errors="replace").read()
+    t = re.search(r"<title>(.*?)</title>", s, re.S)
+    d = re.search(r'<meta name="description" content="([^"]*)"', s)
+    dt = re.search(r'<meta name="date" content="([0-9]{4}-[0-9]{2}-[0-9]{2})"', s)
+    return (t.group(1).strip() if t else os.path.basename(path),
+            (d.group(1).strip() if d else ""),
+            (dt.group(1) if dt else None))
+
+
+def update_home_news(site, outdir, read_date):
+    """Rewrite the Latest news window on the home page from the newest published articles.
+
+    The stamp is the date of the newest item, never today's date, so an empty day
+    shows older items with their real dates instead of a fresh-looking stale window.
+    """
+    art_dir = os.path.join(outdir, "articles")
+    if not os.path.isdir(art_dir):
+        return
+    items = []
+    for f in sorted(os.listdir(art_dir)):
+        if not f.endswith(".html") or f == "index.html":
+            continue
+        p = os.path.join(art_dir, f)
+        title, desc, dt = _article_meta(p)
+        if not dt:
+            dt = datetime.fromtimestamp(os.path.getmtime(p), timezone.utc).strftime("%Y-%m-%d")
+        items.append((dt, title, desc, f"/articles/{f}"))
+    items.sort(key=lambda x: (x[0], x[3]), reverse=True)
+    top = items[:4]
+    if not top:
+        return
+    stamp = top[0][0]
+    rows = "\n".join(
+        f'  <li><time datetime="{d}">{_pretty_date(d)}</time>'
+        f'<a href="{u}">{esc(t)}</a>'
+        + (f'<span class="news-sum">{esc(s)}</span>' if s else "")
+        + "</li>" for d, t, s, u in top)
+    block = (f'<p class="news-stamp">Latest published: <time datetime="{stamp}">{_pretty_date(stamp)}</time></p>\n'
+             f'<ul class="news-list">\n{rows}\n</ul>')
+    home = os.path.join(outdir, "index.html")
+    if not os.path.isfile(home):
+        return
+    s = open(home, encoding="utf-8").read()
+    new, n = re.subn(r"(<!-- news:start -->).*?(<!-- news:end -->)",
+                     lambda m: m.group(1) + "\n" + block + "\n" + m.group(2), s, flags=re.S)
+    if n:
+        open(home, "w", encoding="utf-8").write(new)
+
+
 def update_index_and_sitemap(site, outdir, read_date):
     cfg = SITES[site]
     art_dir = os.path.join(outdir, "articles")
@@ -329,6 +388,7 @@ def build(site, season, outdir):
     html = page(site, title, desc, body, canonical)
     open(os.path.join(art_dir, f"pl-matchday-{md}.html"), "w").write(html)
     update_index_and_sitemap(site, outdir, read_date)
+    update_home_news(site, outdir, read_date)
     print(f"{site}: wrote articles/pl-matchday-{md}.html (matchday {md}, {st['played']} results)")
     return 0
 

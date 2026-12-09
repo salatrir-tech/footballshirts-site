@@ -2,7 +2,7 @@ name: Premier League matchday article
 
 on:
   schedule:
-    - cron: "0 6 * * 1,5"
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
