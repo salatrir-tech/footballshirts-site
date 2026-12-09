@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="210" viewBox="0 0 620 210" role="img" aria-label="Goals scored per matchday">
+<rect width="620" height="210" fill="#ffffff"/>
+<text x="16" y="24" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700" fill="#141821">Goals scored per matchday</text>
+<rect x="36.0" y="48.8" width="106.4" height="131.2" fill="#0b6b3a" opacity="0.85"/>
+<text x="89.2" y="188" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#5a6270" text-anchor="middle">1</text>
+<text x="89.2" y="44.8" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#5a6270" text-anchor="middle">30</text>
+<rect x="146.4" y="40.0" width="106.4" height="140.0" fill="#0b6b3a" opacity="0.85"/>
+<text x="199.6" y="36.0" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#5a6270" text-anchor="middle">32</text>
+<rect x="256.8" y="79.4" width="106.4" height="100.6" fill="#0b6b3a" opacity="0.85"/>
+<text x="310.0" y="188" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#5a6270" text-anchor="middle">3</text>
+<text x="310.0" y="75.4" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#5a6270" text-anchor="middle">23</text>
+<rect x="367.2" y="53.1" width="106.4" height="126.9" fill="#0b6b3a" opacity="0.85"/>
+<text x="420.4" y="49.1" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#5a6270" text-anchor="middle">29</text>
+<rect x="477.6" y="61.9" width="106.4" height="118.1" fill="#0b6b3a" opacity="0.85"/>
+<text x="530.8" y="188" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#5a6270" text-anchor="middle">5</text>
+<text x="530.8" y="57.9" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#5a6270" text-anchor="middle">27</text>
+<text x="16" y="204" font-family="Helvetica,Arial,sans-serif" font-size="10.5" fill="#5a6270">Matchday number along the bottom; total goals above each bar.</text>
+</svg>
