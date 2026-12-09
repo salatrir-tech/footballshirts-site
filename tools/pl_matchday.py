@@ -29,6 +29,15 @@ def matchday_no(round_label):
     return int(m.group(1)) if m else None
 
 
+def _norm_score(m):
+    """The dataset gives some scores as {"ft": [a, b]} and others as a bare [a, b]."""
+    s = m.get("score")
+    if isinstance(s, list) and len(s) == 2:
+        m["score"] = {"ft": s}
+    elif isinstance(s, tuple) and len(s) == 2:
+        m["score"] = {"ft": list(s)}
+    return m
+
 def played(m):
     ft = (m.get("score") or {}).get("ft")
     return bool(ft and len(ft) == 2)
@@ -196,12 +205,12 @@ def update_index_and_sitemap(site, outdir, read_date):
             m = re.search(r"<title>(.*?)</title>", open(path).read(), re.S)
             label = (m.group(1).strip() if m else f)
         items.append(f'<li><a href="/articles/{f}">{esc(label)}</a></li>')
-    body = ("<h1>Premier League matchday articles</h1>\n"
-            "<p>One page per matchday, generated from the published results and updated after each round of fixtures. "
-            "Every page cites its data source and the date the data was read.</p>\n"
+    body = ("<h1>Articles</h1>\n"
+            "<p>Buying guides, plus one page per Premier League matchday generated from the published results and updated after each round of fixtures. "
+            "Every matchday page cites its data source and the date the data was read.</p>\n"
             "<ul>" + "".join(items) + "</ul>")
     open(os.path.join(art_dir, "index.html"), "w").write(
-        page(site, "Premier League matchday articles", "Premier League matchday articles with the table and the numbers.", body, "/articles/"))
+        page(site, "Articles", "Buying guides and Premier League matchday articles with the table and the numbers.", body, "/articles/"))
     urls = ["/", "/about.html", "/articles/"] + [f"/articles/{f}" for f in files]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -284,6 +293,7 @@ def article_allthingsfootie(rows, st, md, totals, season, read_date):
 def build(site, season, outdir):
     data = fetch(season)
     matches = data.get("matches", [])
+    matches = [_norm_score(m) for m in matches]
     rows = table(matches)
     if not rows:
         print("no results in the dataset yet; nothing to publish")
