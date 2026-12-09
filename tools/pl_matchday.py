@@ -6,7 +6,8 @@ computes the league table and matchday numbers from results only, and
 writes one article page plus its graphics. No score is ever invented:
 a match without a score in the data is treated as not played.
 """
-import argparse, json, os, re, sys, urllib.request
+import argparse
+import html, json, os, re, sys, urllib.request
 from datetime import datetime, timezone
 
 DATA_URL = ("https://raw.githubusercontent.com/openfootball/football.json/"
@@ -204,8 +205,8 @@ def _article_meta(path):
     t = re.search(r"<title>(.*?)</title>", s, re.S)
     d = re.search(r'<meta name="description" content="([^"]*)"', s)
     dt = re.search(r'<meta name="date" content="([0-9]{4}-[0-9]{2}-[0-9]{2})"', s)
-    return (t.group(1).strip() if t else os.path.basename(path),
-            (d.group(1).strip() if d else ""),
+    return (html.unescape(t.group(1).strip()) if t else os.path.basename(path),
+            (html.unescape(d.group(1).strip()) if d else ""),
             (dt.group(1) if dt else None))
 
 
