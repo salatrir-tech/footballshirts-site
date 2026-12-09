@@ -14,3 +14,6 @@ li{margin:6px 0}
 .note{border:1px solid var(--line);background:var(--accent-soft);border-radius:10px;padding:16px 18px;margin:26px 0;font-size:15.5px;color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 20px 60px;color:var(--muted);font-size:15px}
 a{color:var(--accent)}
+figure{margin:24px 0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
