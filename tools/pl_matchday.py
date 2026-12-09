@@ -177,14 +177,14 @@ SITES = {
         "brand": "Football Shirts",
         "accent": "#0b6b3a",
         "css": "/style.css",
-        "nav": '<a href="/">Home</a><a href="/articles/">Articles</a><a href="/about.html">About</a>',
+        "nav": '<a href="/">Home</a><a href="/articles/">Articles</a><a href="/designs.html">Designs</a><a href="/about.html">About</a>',
     },
     "allthingsfootie": {
         "domain": "allthingsfootie.co.uk",
         "brand": "All Things Footie",
         "accent": "#8c1c2b",
         "css": "/style.css",
-        "nav": '<a href="/">Home</a><a href="/articles/">Articles</a><a href="/about.html">About</a>',
+        "nav": '<a href="/">Home</a><a href="/articles/">Articles</a><a href="/designs.html">Designs</a><a href="/about.html">About</a>',
     },
 }
 
@@ -211,7 +211,7 @@ def update_index_and_sitemap(site, outdir, read_date):
             "<ul>" + "".join(items) + "</ul>")
     open(os.path.join(art_dir, "index.html"), "w").write(
         page(site, "Articles", "Buying guides and Premier League matchday articles with the table and the numbers.", body, "/articles/"))
-    urls = ["/", "/about.html", "/articles/"] + [f"/articles/{f}" for f in files]
+    urls = ["/", "/about.html", "/articles/", "/designs.html"] + [f"/articles/{f}" for f in files]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
