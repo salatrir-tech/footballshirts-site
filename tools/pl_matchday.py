@@ -322,6 +322,7 @@ def page(site, title, desc, body, canonical):
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{_og_image(c, canonical)}">
 <link rel="stylesheet" href="{c['css']}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 <header>
