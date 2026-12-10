@@ -211,6 +211,8 @@ def _article_meta(path):
 
 
 def update_home_news(site, outdir, read_date):
+    global OG_DIR
+    OG_DIR = outdir
     """Rewrite the Latest news window on the home page from the newest published articles.
 
     The stamp is the date of the newest item, never today's date, so an empty day
@@ -251,6 +253,8 @@ def update_home_news(site, outdir, read_date):
 
 
 def update_index_and_sitemap(site, outdir, read_date):
+    global OG_DIR
+    OG_DIR = outdir
     cfg = SITES[site]
     art_dir = os.path.join(outdir, "articles")
     files = sorted([f for f in os.listdir(art_dir) if f.endswith(".html") and f != "index.html"],
@@ -281,6 +285,20 @@ def update_index_and_sitemap(site, outdir, read_date):
     open(os.path.join(outdir, "robots.txt"), "w").write(
         f"User-agent: *\nAllow: /\n\nSitemap: https://{cfg['domain']}/sitemap.xml\n")
 
+OG_DIR = None
+
+
+def _og_image(c, canonical):
+    slug = canonical.rstrip('/').rsplit('/', 1)[-1]
+    if slug.endswith('.html'):
+        slug = slug[:-5]
+    if not slug:
+        slug = 'index'
+    if OG_DIR and os.path.exists(os.path.join(OG_DIR, 'og-%s.png' % slug)):
+        return 'https://%s/og-%s.png' % (c['domain'], slug)
+    return 'https://%s/og-default.png' % c['domain']
+
+
 def page(site, title, desc, body, canonical):
     c = SITES[site]
     return f"""<!DOCTYPE html>
@@ -291,6 +309,18 @@ def page(site, title, desc, body, canonical):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="https://{c['domain']}{canonical}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{esc(c['brand'])}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="https://{c['domain']}{canonical}">
+<meta property="og:image" content="{_og_image(c, canonical)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{_og_image(c, canonical)}">
 <link rel="stylesheet" href="{c['css']}">
 </head>
 <body>
@@ -351,6 +381,8 @@ def article_allthingsfootie(rows, st, md, totals, season, read_date):
 
 
 def build(site, season, outdir):
+    global OG_DIR
+    OG_DIR = outdir
     data = fetch(season)
     matches = data.get("matches", [])
     matches = [_norm_score(m) for m in matches]
