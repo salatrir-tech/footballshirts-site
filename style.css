@@ -28,3 +28,5 @@ figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
 .product-meta{font-size:14.5px;color:var(--muted);margin:0}
 .product-own{border-color:var(--accent);background:var(--soft,var(--accent-soft))}
 @media(min-width:640px){.product{grid-template-columns:240px 1fr;align-items:start}}
+
+.brand::before{content:"";display:inline-block;width:26px;height:26px;margin-right:9px;vertical-align:-5px;background:url(/emblem.svg) no-repeat center/contain}
