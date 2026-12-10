@@ -30,3 +30,15 @@ figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
 @media(min-width:640px){.product{grid-template-columns:240px 1fr;align-items:start}}
 
 .brand::before{content:"";display:inline-block;width:26px;height:26px;margin-right:9px;vertical-align:-5px;background:url(/emblem.svg) no-repeat center/contain}
+
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:30px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.share-t{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-right:2px}
+.share-a{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1}
+.share-a svg{width:15px;height:15px;display:block;color:var(--accent);flex:none}
+.share-a:hover,.share-a:focus-visible{border-color:var(--accent);color:var(--accent)}
+.share-copy{display:inline-flex;align-items:center}
+.share-copy summary{list-style:none;cursor:pointer;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;line-height:1;color:var(--ink)}
+.share-copy summary::-webkit-details-marker{display:none}
+.share-copy summary:hover,.share-copy summary:focus-visible{border-color:var(--accent);color:var(--accent)}
+.share-copy input{margin-left:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;width:min(320px,55vw)}
+@media (max-width:520px){.share-a span{display:none}.share-a{padding:9px}}
